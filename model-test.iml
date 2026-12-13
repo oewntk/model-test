@@ -5,6 +5,8 @@
       <excludeFolder url="file://$MODULE_DIR$/model-test.iml" />
       <excludeFolder url="file://$MODULE_DIR$/oewn.info" />
       <excludeFolder url="file://$MODULE_DIR$/oewn.ser" />
+      <excludeFolder url="file://$MODULE_DIR$/yaml" />
+      <excludeFolder url="file://$MODULE_DIR$/yaml2" />
     </content>
   </component>
 </module>
