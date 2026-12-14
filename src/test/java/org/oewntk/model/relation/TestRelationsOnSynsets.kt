@@ -22,8 +22,8 @@ class TestRelationsOnSynsets {
 
     @Test
     fun testRelations() {
-        synsetIds.forEach {
-            val synset = model.synsetResolver(SynsetId(it))
+        synsetIds.forEach { synsetId ->
+            val synset = model.synsetResolver(SynsetId(synsetId))
             ps.println(synset)
             synset.relations?.forEach { (relation, targets) ->
                 val resolved = targets.joinToString(prefix = "\n\t\t", separator = ",\n\t\t") {
