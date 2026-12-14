@@ -46,7 +46,6 @@ class TestRelationsOnSynsets {
         fun init() {
             model // eager
             //model.generateInverseRelations()
-            println(ModelInfo.xCounts(model))
             println(ModelInfo.relations(model))
             println(ModelInfo.relationCounts(model))
         }

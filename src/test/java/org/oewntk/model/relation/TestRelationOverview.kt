@@ -12,7 +12,7 @@ import org.oewntk.model.SynsetType
 import org.oewntk.yaml.`in`.LibTestsYamlCommon.model
 import org.oewntk.yaml.`in`.LibTestsYamlCommon.ps
 
-class TestRelations {
+class TestRelationOverview {
 
     @Test
     fun testRelations() {
@@ -71,18 +71,18 @@ class TestRelations {
     }
 
     @Test
-    fun testNameSynsetRelationTargets() {
+    fun testPlusSynsetRelationTargets() {
         relations.forEach {
-            val targets = getNameSynsetRelationTargets(it)
+            val targets = getPlusSynsetRelationTargets(it)
             println("${it.id.uppercase()} ${targets.size} targets")
             println(targets)
         }
     }
 
     @Test
-    fun testNonNameSynsetRelationTargets() {
+    fun testBaseSynsetRelationTargets() {
         relations.forEach {
-            val targets = getNonNameSynsetRelationTargets(it)
+            val targets = getBaseSynsetRelationTargets(it)
             println("${it.id.uppercase()} ${targets.size} targets")
             println(targets)
         }
@@ -108,7 +108,7 @@ class TestRelations {
             .sorted()
     }
 
-    fun getNameSynsetRelationTargets(relation: Relation): List<RelationTarget> {
+    fun getPlusSynsetRelationTargets(relation: Relation): List<RelationTarget> {
         return model.synsets
             .asSequence()
             .filter { it.type == SynsetType.E }
@@ -119,7 +119,7 @@ class TestRelations {
             .sorted()
     }
 
-    fun getNonNameSynsetRelationTargets(relation: Relation): List<RelationTarget> {
+    fun getBaseSynsetRelationTargets(relation: Relation): List<RelationTarget> {
         return model.synsets
             .asSequence()
             .filterNot { it.type == SynsetType.E }
@@ -136,6 +136,8 @@ class TestRelations {
         @BeforeClass
         fun init() {
             model // eager
+            println(ModelInfo.relations(model))
+            println(ModelInfo.relationCounts(model))
         }
     }
 }
